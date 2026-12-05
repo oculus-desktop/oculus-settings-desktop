@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gresources>
-  <gresource prefix="/io/elementary/settings/desktop">
+  <gresource prefix="/com/oculusdesktop/settings/desktop">
     <file compressed="true">notify-center.svg</file>
     <file compressed="true">notify-center-dark.svg</file>
     <file compressed="true">plug.css</file>

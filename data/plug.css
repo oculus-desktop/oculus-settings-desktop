@@ -89,7 +89,7 @@ settingspage.wallpaper actionbar box.start {
 }
 
 .appearance-view desktop-preview .shell {
-    background-image: url("resource:///io/elementary/settings/desktop/notify-center.svg");
+    background-image: url("resource:///com/oculusdesktop/settings/desktop/notify-center.svg");
     background-repeat: no-repeat;
     background-size: 40px 55px;
     background-position: calc(100% - 3px) 3px;
@@ -101,7 +101,7 @@ settingspage.wallpaper actionbar box.start {
 }
 
 .appearance-view desktop-preview.dark .shell {
-    background-image: url("resource:///io/elementary/settings/desktop/notify-center-dark.svg");
+    background-image: url("resource:///com/oculusdesktop/settings/desktop/notify-center-dark.svg");
 }
 
 .appearance-view desktop-preview.dim .shell {
