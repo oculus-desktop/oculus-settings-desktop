@@ -257,6 +257,7 @@ public class PantheonShell.Appearance : Switchboard.SettingsPage {
         a11y_box.append (new Granite.ListItem () { child = scrollbar_switch });
 
         grid.attach (a11y_box, 0, 10, 2);
+        grid.attach (create_window_controls_row (), 0, 11, 2);
 
         child = grid;
         add_css_class ("appearance-view");
@@ -283,6 +284,63 @@ public class PantheonShell.Appearance : Switchboard.SettingsPage {
         action_group.add_action (prefer_dark_action);
 
         insert_action_group ("desktop-appearance", action_group);
+    }
+
+    // Oculus Desktop: window control presets. Downstream only; keep out of upstream patches.
+    // Removal condition: drop if upstream switchboard-plug-pantheon-shell offers a button layout setting.
+    private const string[] LAYOUT_VALUES = { "close:maximize", "close,minimize,maximize:", ":minimize,maximize,close" };
+
+    private Gtk.Widget create_window_controls_row () {
+        var model = new Gtk.StringList (null);
+        model.append (_("Close on the left, maximize on the right"));
+        model.append (_("Close, minimize and maximize on the left"));
+        model.append (_("Minimize, maximize and close on the right"));
+
+        var wm_settings = new GLib.Settings ("org.gnome.desktop.wm.preferences");
+        var current = wm_settings.get_string ("button-layout");
+        bool is_custom = !(current in LAYOUT_VALUES);
+        if (is_custom) {
+            model.append (_("Custom (%s)").printf (current));
+        }
+
+        var dropdown = new Gtk.DropDown (model, null) {
+            valign = CENTER
+        };
+
+        var header = new Granite.HeaderLabel (_("Window Controls")) {
+            secondary_text = _("Which buttons appear on window titlebars, and where"),
+            hexpand = true,
+            mnemonic_widget = dropdown
+        };
+
+        var box = new Gtk.Box (HORIZONTAL, 12) { margin_top = 12 };
+        box.append (header);
+        box.append (dropdown);
+
+        uint sync_from_settings () {
+            var value = wm_settings.get_string ("button-layout");
+            for (uint i = 0; i < LAYOUT_VALUES.length; i++) {
+                if (LAYOUT_VALUES[i] == value) {
+                    return i;
+                }
+            }
+            return is_custom ? LAYOUT_VALUES.length : 0;
+        }
+
+        dropdown.selected = sync_from_settings ();
+        dropdown.notify["selected"].connect (() => {
+            if (dropdown.selected < LAYOUT_VALUES.length) {
+                wm_settings.set_string ("button-layout", LAYOUT_VALUES[dropdown.selected]);
+            }
+        });
+        wm_settings.changed["button-layout"].connect (() => {
+            var idx = sync_from_settings ();
+            if (dropdown.selected != idx) {
+                dropdown.selected = idx;
+            }
+        });
+
+        return box;
     }
 
     private static bool reduced_motion_get_mapping (Value value, Variant variant) {
