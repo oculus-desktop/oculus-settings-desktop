@@ -176,7 +176,7 @@ public class PantheonShell.Wallpaper : Switchboard.SettingsPage {
     }
 
     /*
-     * This integrates with LightDM
+     * Applies the chosen wallpaper, copying it into the user's library first if it is outside the wallpaper folders
      */
     private void update_accountsservice () {
         var file = File.new_for_uri (current_wallpaper_path);
