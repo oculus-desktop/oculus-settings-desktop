@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: com.oculusdesktop.settings.desktop\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 12:59-0500\n"
+"POT-Creation-Date: 2026-12-12 13:11-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -48,7 +48,7 @@ msgstr ""
 
 #: src/Plug.vala:69 src/Plug.vala:144 src/Plug.vala:145 src/Plug.vala:146
 #: src/Plug.vala:147 src/Plug.vala:148 src/Plug.vala:149 src/Plug.vala:150
-#: src/Views/Multitasking.vala:27
+#: src/Plug.vala:151 src/Views/Multitasking.vala:27
 msgid "Multitasking"
 msgstr ""
 
@@ -132,8 +132,12 @@ msgstr ""
 msgid "Tile windows on new workspaces"
 msgstr ""
 
-#: src/Plug.vala:150 src/Views/Multitasking.vala:90
+#: src/Plug.vala:150 src/Views/Multitasking.vala:104
 msgid "Space between tiled windows"
+msgstr ""
+
+#: src/Plug.vala:151 src/Views/Multitasking.vala:90
+msgid "Highlight the focused window"
 msgstr ""
 
 #: src/Views/Appearance.vala:69
@@ -354,42 +358,46 @@ msgid ""
 msgstr ""
 
 #: src/Views/Multitasking.vala:91
+msgid "Draws a frame around the focused tiled window"
+msgstr ""
+
+#: src/Views/Multitasking.vala:105
 msgid "In pixels"
 msgstr ""
 
-#: src/Views/Multitasking.vala:164
+#: src/Views/Multitasking.vala:180
 msgid "Do nothing"
 msgstr ""
 
-#: src/Views/Multitasking.vala:165
+#: src/Views/Multitasking.vala:181
 msgid "Multitasking View"
 msgstr ""
 
-#: src/Views/Multitasking.vala:166
+#: src/Views/Multitasking.vala:182
 msgid "Maximize current window"
 msgstr ""
 
-#: src/Views/Multitasking.vala:172
+#: src/Views/Multitasking.vala:188
 msgid "Show Applications Menu"
 msgstr ""
 
-#: src/Views/Multitasking.vala:174
+#: src/Views/Multitasking.vala:190
 msgid "Show all windows"
 msgstr ""
 
-#: src/Views/Multitasking.vala:175
+#: src/Views/Multitasking.vala:191
 msgid "Switch to previous workspace"
 msgstr ""
 
-#: src/Views/Multitasking.vala:176
+#: src/Views/Multitasking.vala:192
 msgid "Switch to next workspace"
 msgstr ""
 
-#: src/Views/Multitasking.vala:177
+#: src/Views/Multitasking.vala:193
 msgid "Switch to new workspace"
 msgstr ""
 
-#: src/Views/Multitasking.vala:178
+#: src/Views/Multitasking.vala:194
 msgid "Execute custom command"
 msgstr ""
 

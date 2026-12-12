@@ -83,6 +83,20 @@ public class PantheonShell.Multitasking : Switchboard.SettingsPage {
         tiling_default_box.append (tiling_default_header);
         tiling_default_box.append (tiling_default_switch);
 
+        var tiling_hint_switch = new Gtk.Switch () {
+            valign = CENTER
+        };
+
+        var tiling_hint_header = new Granite.HeaderLabel (_("Highlight the focused window")) {
+            secondary_text = _("Draws a frame around the focused tiled window"),
+            hexpand = true,
+            mnemonic_widget = tiling_hint_switch
+        };
+
+        var tiling_hint_box = new Gtk.Box (HORIZONTAL, 12);
+        tiling_hint_box.append (tiling_hint_header);
+        tiling_hint_box.append (tiling_hint_switch);
+
         var tiling_gap_spin = new Gtk.SpinButton.with_range (0, 64, 1) {
             valign = CENTER
         };
@@ -112,6 +126,7 @@ public class PantheonShell.Multitasking : Switchboard.SettingsPage {
         grid.attach (tiling_title, 0, 9, 2);
         grid.attach (tiling_default_box, 0, 10, 2);
         grid.attach (tiling_gap_box, 0, 11, 2);
+        grid.attach (tiling_hint_box, 0, 12, 2);
 
         child = grid;
 
@@ -121,6 +136,7 @@ public class PantheonShell.Multitasking : Switchboard.SettingsPage {
         behavior_settings.bind ("move-maximized-workspace", maximize_checkbutton, "active", GLib.SettingsBindFlags.DEFAULT);
         behavior_settings.bind ("tiling-default", tiling_default_switch, "active", DEFAULT);
         behavior_settings.bind ("tiling-gap", tiling_gap_spin, "value", DEFAULT);
+        behavior_settings.bind ("tiling-active-hint", tiling_hint_switch, "active", DEFAULT);
     }
 
     private class HotcornerControl : Gtk.Grid {
