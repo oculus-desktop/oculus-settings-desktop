@@ -1,14 +1,14 @@
 # SOME DESCRIPTIVE TITLE.
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
-# This file is distributed under the same license as the io.elementary.settings.desktop package.
+# This file is distributed under the same license as the com.oculusdesktop.settings.desktop package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: io.elementary.settings.desktop\n"
+"Project-Id-Version: com.oculusdesktop.settings.desktop\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-03 14:31+0000\n"
+"POT-Creation-Date: 2026-12-12 12:59-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -27,7 +27,7 @@ msgstr ""
 
 #: src/Plug.vala:65 src/Plug.vala:133 src/Plug.vala:134 src/Plug.vala:135
 #: src/Plug.vala:136 src/Plug.vala:137 src/Plug.vala:138 src/Plug.vala:139
-#: src/Views/Appearance.vala:68
+#: src/Plug.vala:140 src/Views/Appearance.vala:68
 msgid "Appearance"
 msgstr ""
 
@@ -35,7 +35,7 @@ msgstr ""
 msgid "Wallpaper"
 msgstr ""
 
-#: src/Plug.vala:67 src/Plug.vala:140 src/Plug.vala:141 src/Plug.vala:142
+#: src/Plug.vala:67 src/Plug.vala:141 src/Plug.vala:142 src/Plug.vala:143
 #: src/Views/Text.vala:26
 msgid "Text"
 msgstr ""
@@ -46,8 +46,9 @@ msgstr ""
 msgid "Dock & Panel"
 msgstr ""
 
-#: src/Plug.vala:69 src/Plug.vala:143 src/Plug.vala:144 src/Plug.vala:145
-#: src/Plug.vala:146 src/Views/Multitasking.vala:27
+#: src/Plug.vala:69 src/Plug.vala:144 src/Plug.vala:145 src/Plug.vala:146
+#: src/Plug.vala:147 src/Plug.vala:148 src/Plug.vala:149 src/Plug.vala:150
+#: src/Views/Multitasking.vala:27
 msgid "Multitasking"
 msgstr ""
 
@@ -99,24 +100,40 @@ msgstr ""
 msgid "Window animations"
 msgstr ""
 
-#: src/Plug.vala:141 src/Views/Text.vala:80
+#: src/Plug.vala:140 src/Views/Appearance.vala:310
+msgid "Window Controls"
+msgstr ""
+
+#: src/Plug.vala:142 src/Views/Text.vala:80
 msgid "Size"
 msgstr ""
 
-#: src/Plug.vala:142
+#: src/Plug.vala:143
 msgid "Dyslexia-friendly"
 msgstr ""
 
-#: src/Plug.vala:144
+#: src/Plug.vala:145
 msgid "Hot Corners"
 msgstr ""
 
-#: src/Plug.vala:145 src/Views/Multitasking.vala:47
+#: src/Plug.vala:146 src/Views/Multitasking.vala:47
 msgid "Activate Hot Corners in fullscreen"
 msgstr ""
 
-#: src/Plug.vala:146 src/Views/Multitasking.vala:59
+#: src/Plug.vala:147 src/Views/Multitasking.vala:59
 msgid "Move windows to a new workspace"
+msgstr ""
+
+#: src/Plug.vala:148 src/Views/Multitasking.vala:68
+msgid "Auto-Tiling"
+msgstr ""
+
+#: src/Plug.vala:149 src/Views/Multitasking.vala:76
+msgid "Tile windows on new workspaces"
+msgstr ""
+
+#: src/Plug.vala:150 src/Views/Multitasking.vala:90
+msgid "Space between tiled windows"
 msgstr ""
 
 #: src/Views/Appearance.vala:69
@@ -209,7 +226,28 @@ msgstr ""
 msgid "Scrollbars will take up space, even when not in use."
 msgstr ""
 
-#: src/Views/Appearance.vala:306
+#: src/Views/Appearance.vala:295
+msgid "Close on the left, maximize on the right"
+msgstr ""
+
+#: src/Views/Appearance.vala:296
+msgid "Close, minimize and maximize on the left"
+msgstr ""
+
+#: src/Views/Appearance.vala:297
+msgid "Minimize, maximize and close on the right"
+msgstr ""
+
+#: src/Views/Appearance.vala:303
+#, c-format
+msgid "Custom (%s)"
+msgstr ""
+
+#: src/Views/Appearance.vala:311
+msgid "Which buttons appear on window titlebars, and where"
+msgstr ""
+
+#: src/Views/Appearance.vala:378
 msgid "accent color"
 msgstr ""
 
@@ -309,39 +347,49 @@ msgstr ""
 msgid "When maximizing"
 msgstr ""
 
-#: src/Views/Multitasking.vala:127
+#: src/Views/Multitasking.vala:77
+msgid ""
+"Windows are arranged so they don't overlap. You can turn it on or off for "
+"each workspace from Quick Settings or with Super+Y."
+msgstr ""
+
+#: src/Views/Multitasking.vala:91
+msgid "In pixels"
+msgstr ""
+
+#: src/Views/Multitasking.vala:164
 msgid "Do nothing"
 msgstr ""
 
-#: src/Views/Multitasking.vala:128
+#: src/Views/Multitasking.vala:165
 msgid "Multitasking View"
 msgstr ""
 
-#: src/Views/Multitasking.vala:129
+#: src/Views/Multitasking.vala:166
 msgid "Maximize current window"
 msgstr ""
 
-#: src/Views/Multitasking.vala:135
+#: src/Views/Multitasking.vala:172
 msgid "Show Applications Menu"
 msgstr ""
 
-#: src/Views/Multitasking.vala:137
+#: src/Views/Multitasking.vala:174
 msgid "Show all windows"
 msgstr ""
 
-#: src/Views/Multitasking.vala:138
+#: src/Views/Multitasking.vala:175
 msgid "Switch to previous workspace"
 msgstr ""
 
-#: src/Views/Multitasking.vala:139
+#: src/Views/Multitasking.vala:176
 msgid "Switch to next workspace"
 msgstr ""
 
-#: src/Views/Multitasking.vala:140
+#: src/Views/Multitasking.vala:177
 msgid "Switch to new workspace"
 msgstr ""
 
-#: src/Views/Multitasking.vala:141
+#: src/Views/Multitasking.vala:178
 msgid "Execute custom command"
 msgstr ""
 
@@ -377,27 +425,27 @@ msgstr ""
 msgid "Spanned"
 msgstr ""
 
-#: src/Views/Wallpaper.vala:144
+#: src/Views/Wallpaper.vala:140
 msgid "Import"
 msgstr ""
 
-#: src/Views/Wallpaper.vala:147
+#: src/Views/Wallpaper.vala:143
 msgid "Import Photos"
 msgstr ""
 
-#: src/Views/Wallpaper.vala:491
+#: src/Views/Wallpaper.vala:481
 msgid "Wallpaper Deleted"
 msgstr ""
 
-#: src/Views/Wallpaper.vala:492
+#: src/Views/Wallpaper.vala:482
 msgid "Undo"
 msgstr ""
 
-#: src/Widgets/WallpaperContainer.vala:101
+#: src/Widgets/WallpaperContainer.vala:112
 msgid "Remove"
 msgstr ""
 
-#: src/Widgets/WallpaperContainer.vala:256
+#: src/Widgets/WallpaperContainer.vala:267
 #, c-format
 msgid "Artist: %s"
 msgstr ""

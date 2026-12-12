@@ -65,6 +65,38 @@ public class PantheonShell.Multitasking : Switchboard.SettingsPage {
         checkbutton_box.append (fullscreen_checkbutton);
         checkbutton_box.append (maximize_checkbutton);
 
+        var tiling_title = new Granite.HeaderLabel (_("Auto-Tiling")) {
+            margin_top = 12
+        };
+
+        var tiling_default_switch = new Gtk.Switch () {
+            valign = CENTER
+        };
+
+        var tiling_default_header = new Granite.HeaderLabel (_("Tile windows on new workspaces")) {
+            secondary_text = _("Windows are arranged so they don't overlap. You can turn it on or off for each workspace from Quick Settings or with Super+Y."),
+            hexpand = true,
+            mnemonic_widget = tiling_default_switch
+        };
+
+        var tiling_default_box = new Gtk.Box (HORIZONTAL, 12);
+        tiling_default_box.append (tiling_default_header);
+        tiling_default_box.append (tiling_default_switch);
+
+        var tiling_gap_spin = new Gtk.SpinButton.with_range (0, 64, 1) {
+            valign = CENTER
+        };
+
+        var tiling_gap_header = new Granite.HeaderLabel (_("Space between tiled windows")) {
+            secondary_text = _("In pixels"),
+            hexpand = true,
+            mnemonic_widget = tiling_gap_spin
+        };
+
+        var tiling_gap_box = new Gtk.Box (HORIZONTAL, 12);
+        tiling_gap_box.append (tiling_gap_header);
+        tiling_gap_box.append (tiling_gap_spin);
+
         var grid = new Gtk.Grid () {
             column_spacing = 12,
             row_spacing = 6
@@ -77,6 +109,9 @@ public class PantheonShell.Multitasking : Switchboard.SettingsPage {
         grid.attach (fullscreen_hotcorner_box, 0, 6, 2);
         grid.attach (workspaces_label, 0, 7, 2);
         grid.attach (checkbutton_box, 0, 8, 2);
+        grid.attach (tiling_title, 0, 9, 2);
+        grid.attach (tiling_default_box, 0, 10, 2);
+        grid.attach (tiling_gap_box, 0, 11, 2);
 
         child = grid;
 
@@ -84,6 +119,8 @@ public class PantheonShell.Multitasking : Switchboard.SettingsPage {
         behavior_settings.bind ("enable-hotcorners-in-fullscreen", fullscreen_hotcorner_switch, "active", DEFAULT);
         behavior_settings.bind ("move-fullscreened-workspace", fullscreen_checkbutton, "active", GLib.SettingsBindFlags.DEFAULT);
         behavior_settings.bind ("move-maximized-workspace", maximize_checkbutton, "active", GLib.SettingsBindFlags.DEFAULT);
+        behavior_settings.bind ("tiling-default", tiling_default_switch, "active", DEFAULT);
+        behavior_settings.bind ("tiling-gap", tiling_gap_spin, "value", DEFAULT);
     }
 
     private class HotcornerControl : Gtk.Grid {
