@@ -97,6 +97,13 @@ public class PantheonShell.Dock : Switchboard.SettingsPage {
         hide_box.append (dodge_all_radio);
         hide_box.append (always_radio);
 
+        // Only offered when this Gala can place the dock, and only shown while there is a choice to make
+        MonitorPicker? monitor_picker = null;
+        var wm_schema = SettingsSchemaSource.get_default ().lookup ("io.elementary.desktop.wm.behavior", true);
+        if (wm_schema != null && wm_schema.has_key ("dock-monitor")) {
+            monitor_picker = new MonitorPicker ();
+        }
+
         var translucency_switch = new Gtk.Switch () {
             halign = END,
             hexpand = true,
@@ -159,6 +166,9 @@ public class PantheonShell.Dock : Switchboard.SettingsPage {
         };
         box.append (icon_box);
         box.append (hide_box);
+        if (monitor_picker != null) {
+            box.append (monitor_picker);
+        }
         box.append (translucency_box);
         box.append (scroll_to_switch_workspaces_box);
 
@@ -330,5 +340,90 @@ public class PantheonShell.Dock : Switchboard.SettingsPage {
         var panel_settings = new GLib.Settings (PANEL_SCHEMA);
         panel_settings.bind (TRANSLUCENCY_KEY, translucency_switch, "active", SettingsBindFlags.DEFAULT);
         panel_settings.bind (SCROLL_TO_SWITCH_WORKSPACES_KEY, scroll_to_switch_workspaces_switch, "active", SettingsBindFlags.DEFAULT);
+    }
+
+    /**
+     * Which display the dock appears on. Shown only while more than one display is connected. The first entry,
+     * "Primary Display", is stored as an empty name so it keeps following whichever display is primary.
+     */
+    private class MonitorPicker : Gtk.Box {
+        private Settings settings = new Settings ("io.elementary.desktop.wm.behavior");
+        private Gtk.DropDown dropdown;
+        private Gtk.StringList choices = new Gtk.StringList (null);
+        private string[] connectors = {};
+        private bool updating = false;
+
+        construct {
+            orientation = VERTICAL;
+            spacing = 6;
+
+            dropdown = new Gtk.DropDown (choices, null) {
+                halign = START
+            };
+
+            var header = new Granite.HeaderLabel (_("Show Dock On")) {
+                mnemonic_widget = dropdown
+            };
+
+            append (header);
+            append (dropdown);
+
+            unowned var monitors = Gdk.Display.get_default ().get_monitors ();
+            monitors.items_changed.connect (rebuild);
+            settings.changed["dock-monitor"].connect (select_current);
+            dropdown.notify["selected"].connect (on_selected);
+
+            rebuild ();
+        }
+
+        private void rebuild () {
+            updating = true;
+
+            choices.splice (0, choices.get_n_items (), null);
+            connectors = {};
+
+            choices.append (_("Primary Display"));
+            connectors += "";
+
+            unowned var monitors = Gdk.Display.get_default ().get_monitors ();
+            for (uint i = 0; i < monitors.get_n_items (); i++) {
+                var monitor = (Gdk.Monitor) monitors.get_item (i);
+                if (monitor.connector == null) {
+                    continue;
+                }
+
+                unowned var name = monitor.model != null && monitor.model != "" ? monitor.model : monitor.connector;
+                choices.append ("%s (%s)".printf (name, monitor.connector));
+                connectors += monitor.connector;
+            }
+
+            // A choice makes sense with two displays or more; with one, the dock can only be there
+            visible = monitors.get_n_items () > 1;
+
+            updating = false;
+            select_current ();
+        }
+
+        private void select_current () {
+            var current = settings.get_string ("dock-monitor");
+
+            updating = true;
+            dropdown.selected = 0;
+            for (int i = 0; i < connectors.length; i++) {
+                if (connectors[i] == current) {
+                    dropdown.selected = i;
+                    break;
+                }
+            }
+            updating = false;
+        }
+
+        private void on_selected () {
+            if (updating || dropdown.selected >= connectors.length) {
+                return;
+            }
+
+            settings.set_string ("dock-monitor", connectors[dropdown.selected]);
+        }
     }
 }

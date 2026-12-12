@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: com.oculusdesktop.settings.desktop\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 13:11-0500\n"
+"POT-Creation-Date: 2026-12-12 14:57-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -25,9 +25,9 @@ msgstr ""
 msgid "Configure the dock, hot corners, and change wallpaper"
 msgstr ""
 
-#: src/Plug.vala:65 src/Plug.vala:133 src/Plug.vala:134 src/Plug.vala:135
-#: src/Plug.vala:136 src/Plug.vala:137 src/Plug.vala:138 src/Plug.vala:139
-#: src/Plug.vala:140 src/Views/Appearance.vala:68
+#: src/Plug.vala:65 src/Plug.vala:134 src/Plug.vala:135 src/Plug.vala:136
+#: src/Plug.vala:137 src/Plug.vala:138 src/Plug.vala:139 src/Plug.vala:140
+#: src/Plug.vala:141 src/Views/Appearance.vala:68
 msgid "Appearance"
 msgstr ""
 
@@ -35,20 +35,20 @@ msgstr ""
 msgid "Wallpaper"
 msgstr ""
 
-#: src/Plug.vala:67 src/Plug.vala:141 src/Plug.vala:142 src/Plug.vala:143
+#: src/Plug.vala:67 src/Plug.vala:142 src/Plug.vala:143 src/Plug.vala:144
 #: src/Views/Text.vala:26
 msgid "Text"
 msgstr ""
 
 #: src/Plug.vala:68 src/Plug.vala:126 src/Plug.vala:127 src/Plug.vala:128
 #: src/Plug.vala:129 src/Plug.vala:130 src/Plug.vala:131 src/Plug.vala:132
-#: src/Views/Dock.vala:13
+#: src/Plug.vala:133 src/Views/Dock.vala:13
 msgid "Dock & Panel"
 msgstr ""
 
-#: src/Plug.vala:69 src/Plug.vala:144 src/Plug.vala:145 src/Plug.vala:146
-#: src/Plug.vala:147 src/Plug.vala:148 src/Plug.vala:149 src/Plug.vala:150
-#: src/Plug.vala:151 src/Views/Multitasking.vala:27
+#: src/Plug.vala:69 src/Plug.vala:145 src/Plug.vala:146 src/Plug.vala:147
+#: src/Plug.vala:148 src/Plug.vala:149 src/Plug.vala:150 src/Plug.vala:151
+#: src/Plug.vala:152 src/Views/Multitasking.vala:27
 msgid "Multitasking"
 msgstr ""
 
@@ -68,75 +68,79 @@ msgstr ""
 msgid "Display"
 msgstr ""
 
-#: src/Plug.vala:131
+#: src/Plug.vala:131 src/Views/Dock.vala:364
+msgid "Show Dock On"
+msgstr ""
+
+#: src/Plug.vala:132
 msgid "Panel translucency"
 msgstr ""
 
-#: src/Plug.vala:132 src/Views/Dock.vala:123
+#: src/Plug.vala:133 src/Views/Dock.vala:130
 msgid "Scroll on the panel to switch workspaces"
 msgstr ""
 
-#: src/Plug.vala:134
+#: src/Plug.vala:135
 msgid "Dark style"
 msgstr ""
 
-#: src/Plug.vala:135 src/Views/Appearance.vala:107
+#: src/Plug.vala:136 src/Views/Appearance.vala:107
 msgid "Dim Wallpaper With Dark Style"
 msgstr ""
 
-#: src/Plug.vala:136 src/Views/Appearance.vala:235
+#: src/Plug.vala:137 src/Views/Appearance.vala:235
 msgid "Accent Color"
 msgstr ""
 
-#: src/Plug.vala:137 src/Views/Appearance.vala:247
+#: src/Plug.vala:138 src/Views/Appearance.vala:247
 msgid "Always Show Scrollbars"
 msgstr ""
 
-#: src/Plug.vala:138 src/Views/Appearance.vala:243
+#: src/Plug.vala:139 src/Views/Appearance.vala:243
 msgid "Reduce Motion"
 msgstr ""
 
-#: src/Plug.vala:139
+#: src/Plug.vala:140
 msgid "Window animations"
 msgstr ""
 
-#: src/Plug.vala:140 src/Views/Appearance.vala:310
+#: src/Plug.vala:141 src/Views/Appearance.vala:310
 msgid "Window Controls"
 msgstr ""
 
-#: src/Plug.vala:142 src/Views/Text.vala:80
+#: src/Plug.vala:143 src/Views/Text.vala:80
 msgid "Size"
 msgstr ""
 
-#: src/Plug.vala:143
+#: src/Plug.vala:144
 msgid "Dyslexia-friendly"
 msgstr ""
 
-#: src/Plug.vala:145
+#: src/Plug.vala:146
 msgid "Hot Corners"
 msgstr ""
 
-#: src/Plug.vala:146 src/Views/Multitasking.vala:47
+#: src/Plug.vala:147 src/Views/Multitasking.vala:47
 msgid "Activate Hot Corners in fullscreen"
 msgstr ""
 
-#: src/Plug.vala:147 src/Views/Multitasking.vala:59
+#: src/Plug.vala:148 src/Views/Multitasking.vala:59
 msgid "Move windows to a new workspace"
 msgstr ""
 
-#: src/Plug.vala:148 src/Views/Multitasking.vala:68
+#: src/Plug.vala:149 src/Views/Multitasking.vala:68
 msgid "Auto-Tiling"
 msgstr ""
 
-#: src/Plug.vala:149 src/Views/Multitasking.vala:76
+#: src/Plug.vala:150 src/Views/Multitasking.vala:76
 msgid "Tile windows on new workspaces"
 msgstr ""
 
-#: src/Plug.vala:150 src/Views/Multitasking.vala:104
+#: src/Plug.vala:151 src/Views/Multitasking.vala:104
 msgid "Space between tiled windows"
 msgstr ""
 
-#: src/Plug.vala:151 src/Views/Multitasking.vala:90
+#: src/Plug.vala:152 src/Views/Multitasking.vala:90
 msgid "Highlight the focused window"
 msgstr ""
 
@@ -291,32 +295,36 @@ msgstr ""
 msgid "When not being used"
 msgstr ""
 
-#: src/Views/Dock.vala:106
+#: src/Views/Dock.vala:113
 msgid "Panel Translucency"
 msgstr ""
 
-#: src/Views/Dock.vala:108
+#: src/Views/Dock.vala:115
 msgid "Automatically transparent or opaque based on the wallpaper"
 msgstr ""
 
-#: src/Views/Dock.vala:121
+#: src/Views/Dock.vala:128
 msgid "Panel Scroll"
 msgstr ""
 
-#: src/Views/Dock.vala:130
+#: src/Views/Dock.vala:137
 msgid "Show in Panel"
 msgstr ""
 
-#: src/Views/Dock.vala:137
+#: src/Views/Dock.vala:144
 msgid "Accessibility"
 msgstr ""
 
-#: src/Views/Dock.vala:147
+#: src/Views/Dock.vala:154
 msgid "Caps Lock ⇪"
 msgstr ""
 
-#: src/Views/Dock.vala:148
+#: src/Views/Dock.vala:155
 msgid "Num Lock"
+msgstr ""
+
+#: src/Views/Dock.vala:385
+msgid "Primary Display"
 msgstr ""
 
 #: src/Views/Multitasking.vala:34
