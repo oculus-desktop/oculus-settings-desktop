@@ -2,6 +2,7 @@ src/IOHelper.vala
 src/Plug.vala
 src/ThumbnailGenerator.vala
 src/Views/Appearance.vala
+src/Views/Applications.vala
 src/Views/Dock.vala
 src/Views/Multitasking.vala
 src/Views/Text.vala

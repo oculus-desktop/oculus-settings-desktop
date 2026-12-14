@@ -4,6 +4,7 @@ plug_files = files(
     'ThumbnailGenerator.vala',
     'WallpaperOperation.vala',
     'Views/Appearance.vala',
+    'Views/Applications.vala',
     'Views/Dock.vala',
     'Views/Multitasking.vala',
     'Views/Text.vala',

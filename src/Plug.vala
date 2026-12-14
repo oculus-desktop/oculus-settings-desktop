@@ -32,6 +32,9 @@ public class PantheonShell.Plug : Switchboard.Plug {
         settings.set ("desktop", null);
         settings.set ("desktop/appearance/wallpaper", "wallpaper");
         settings.set ("desktop/appearance", "appearance");
+        if (Applications.is_supported ()) {
+            settings.set ("desktop/applications", "applications");
+        }
         settings.set ("desktop/dock", "dock");
         settings.set ("desktop/multitasking", "multitasking");
         settings.set ("desktop/text", "text");
@@ -66,6 +69,9 @@ public class PantheonShell.Plug : Switchboard.Plug {
             stack.add_titled (wallpaper_view, "wallpaper", _("Wallpaper"));
             stack.add_titled (text, "text", _("Text"));
             stack.add_titled (dock, "dock", _("Dock & Panel"));
+            if (Applications.is_supported ()) {
+                stack.add_titled (new Applications (), "applications", _("Applications"));
+            }
             stack.add_titled (multitasking, "multitasking", _("Multitasking"));
 
             var sidebar = new Switchboard.SettingsSidebar (stack) {
@@ -110,6 +116,9 @@ public class PantheonShell.Plug : Switchboard.Plug {
             case "dock":
                 stack.set_visible_child_name ("dock");
                 break;
+            case "applications":
+                stack.set_visible_child_name ("applications");
+                break;
             case "text":
                 stack.set_visible_child_name ("text");
                 break;
@@ -131,6 +140,10 @@ public class PantheonShell.Plug : Switchboard.Plug {
         search_results.set ("%s → %s → %s".printf (display_name, _("Dock & Panel"), _("Show Dock On")), "dock");
         search_results.set ("%s → %s → %s".printf (display_name, _("Dock & Panel"), _("Panel translucency")), "dock");
         search_results.set ("%s → %s → %s".printf (display_name, _("Dock & Panel"), _("Scroll on the panel to switch workspaces")), "dock");
+        if (Applications.is_supported ()) {
+            search_results.set ("%s → %s".printf (display_name, _("Applications")), "applications");
+            search_results.set ("%s → %s → %s".printf (display_name, _("Applications"), _("Home Screen")), "applications");
+        }
         search_results.set ("%s → %s".printf (display_name, _("Appearance")), "appearance");
         search_results.set ("%s → %s → %s".printf (display_name, _("Appearance"), _("Dark style")), "appearance");
         search_results.set ("%s → %s → %s".printf (display_name, _("Appearance"), _("Dim Wallpaper With Dark Style")), "appearance");
