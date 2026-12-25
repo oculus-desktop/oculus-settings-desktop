@@ -5,6 +5,7 @@ src/Views/Appearance.vala
 src/Views/Applications.vala
 src/Views/Dock.vala
 src/Views/Multitasking.vala
+src/Views/PanelPlugins.vala
 src/Views/Text.vala
 src/Views/Wallpaper.vala
 src/Widgets/SolidColorContainer.vala

@@ -7,6 +7,7 @@ plug_files = files(
     'Views/Applications.vala',
     'Views/Dock.vala',
     'Views/Multitasking.vala',
+    'Views/PanelPlugins.vala',
     'Views/Text.vala',
     'Views/Wallpaper.vala',
     'Widgets/SolidColorContainer.vala',
@@ -33,6 +34,7 @@ plug_deps = [
     granite_dep,
     gtk_dep,
     hdy_dep,
+    dependency('json-glib-1.0'),
     dependency('gexiv2'),
     posix_dep,
     switchboard_dep

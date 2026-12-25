@@ -37,6 +37,9 @@ public class PantheonShell.Plug : Switchboard.Plug {
         }
         settings.set ("desktop/dock", "dock");
         settings.set ("desktop/multitasking", "multitasking");
+        if (PanelPlugins.is_supported ()) {
+            settings.set ("desktop/panel-plugins", "panel-plugins");
+        }
         settings.set ("desktop/text", "text");
 
         var provider = new Gtk.CssProvider ();
@@ -73,6 +76,9 @@ public class PantheonShell.Plug : Switchboard.Plug {
                 stack.add_titled (new Applications (), "applications", _("Applications"));
             }
             stack.add_titled (multitasking, "multitasking", _("Multitasking"));
+            if (PanelPlugins.is_supported ()) {
+                stack.add_titled (new PanelPlugins (), "panel-plugins", _("Panel Plugins"));
+            }
 
             var sidebar = new Switchboard.SettingsSidebar (stack) {
                 show_title_buttons = true
@@ -115,6 +121,9 @@ public class PantheonShell.Plug : Switchboard.Plug {
                 break;
             case "dock":
                 stack.set_visible_child_name ("dock");
+                break;
+            case "panel-plugins":
+                stack.set_visible_child_name ("panel-plugins");
                 break;
             case "applications":
                 stack.set_visible_child_name ("applications");
