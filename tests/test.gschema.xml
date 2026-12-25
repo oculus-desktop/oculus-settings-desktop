@@ -1,0 +1,76 @@
+<!-- Just the keys the panel uses, so that the test does not depend on what is installed -->
+<schemalist>
+  <schema id="org.gnome.desktop.background" path="/org/gnome/desktop/background/">
+    <key name="primary-color" type="s"><default>'#000000'</default></key>
+    <key name="picture-options" type="s"><default>'zoom'</default></key>
+    <key name="picture-uri" type="s"><default>''</default></key>
+    <key name="picture-uri-dark" type="s"><default>''</default></key>
+    <key name="color-shading-type" type="s"><default>'solid'</default></key>
+  </schema>
+  <schema id="org.gnome.desktop.interface" path="/org/gnome/desktop/interface/">
+    <key name="overlay-scrolling" type="b"><default>true</default></key>
+    <key name="text-scaling-factor" type="d"><default>1.0</default></key>
+    <key name="font-name" type="s"><default>'Sans 9'</default></key>
+    <key name="monospace-font-name" type="s"><default>'Monospace 10'</default></key>
+  </schema>
+  <schema id="org.gnome.desktop.wm.preferences" path="/org/gnome/desktop/wm/preferences/">
+    <key name="button-layout" type="s"><default>'close:maximize'</default></key>
+  </schema>
+  <schema id="io.elementary.desktop.background" path="/io/elementary/desktop/background/">
+    <key name="dim-wallpaper-in-dark-style" type="b"><default>false</default></key>
+  </schema>
+  <schema id="io.elementary.settings-daemon.prefers-color-scheme" path="/io/elementary/settings-daemon/prefers-color-scheme/">
+    <key name="color-scheme" type="s"><default>'no-preference'</default></key>
+    <key name="prefer-dark-schedule" type="s"><default>'disabled'</default></key>
+    <key name="prefer-dark-schedule-from" type="d"><default>20.0</default></key>
+    <key name="prefer-dark-schedule-to" type="d"><default>6.0</default></key>
+  </schema>
+  <schema id="io.elementary.settings-daemon.interface" path="/io/elementary/settings-daemon/interface/">
+    <key name="accent-color" type="s"><default>'automatic'</default></key>
+  </schema>
+  <schema id="io.elementary.settings-daemon.a11y" path="/io/elementary/settings-daemon/a11y/">
+    <key name="reduced-motion" type="s"><default>'no-preference'</default></key>
+  </schema>
+  <schema id="io.elementary.desktop.wm.behavior" path="/io/elementary/desktop/wm/behavior/">
+    <key name="dock-monitor" type="s"><default>''</default></key>
+    <key name="enable-hotcorners-in-fullscreen" type="b"><default>false</default></key>
+    <key name="move-fullscreened-workspace" type="b"><default>false</default></key>
+    <key name="move-maximized-workspace" type="b"><default>false</default></key>
+    <key name="tiling-default" type="b"><default>false</default></key>
+    <key name="tiling-gap" type="i"><default>8</default></key>
+    <key name="tiling-active-hint" type="b"><default>false</default></key>
+    <key name="hotcorner-topleft" type="s"><default>'none'</default></key>
+    <key name="hotcorner-topright" type="s"><default>'none'</default></key>
+    <key name="hotcorner-bottomleft" type="s"><default>'none'</default></key>
+    <key name="hotcorner-bottomright" type="s"><default>'none'</default></key>
+    <key name="hotcorner-custom-command" type="s"><default>''</default></key>
+  </schema>
+  <schema id="io.elementary.dock" path="/io/elementary/dock/">
+    <key name="icon-size" type="i"><default>48</default></key>
+    <key name="autohide-mode" type="s"><default>'never'</default></key>
+  </schema>
+  <schema id="io.elementary.desktop.wingpanel" path="/io/elementary/desktop/wingpanel/">
+    <key name="use-transparency" type="b"><default>true</default></key>
+    <key name="scroll-to-switch-workspaces" type="b"><default>false</default></key>
+  </schema>
+  <schema id="io.elementary.desktop.quick-settings" path="/io/elementary/desktop/quick-settings/">
+    <key name="show-a11y" type="b"><default>false</default></key>
+  </schema>
+  <schema id="io.elementary.wingpanel.keyboard" path="/io/elementary/wingpanel/keyboard/">
+    <key name="capslock" type="b"><default>false</default></key>
+    <key name="numlock" type="b"><default>false</default></key>
+  </schema>
+  <schema id="io.elementary.desktop.wingpanel.applications-menu" path="/io/elementary/desktop/wingpanel/applications-menu/">
+    <key name="launcher-style" type="s"><default>'menu'</default></key>
+    <key name="home-icon-size" type="i"><default>96</default></key>
+    <key name="home-monitors" type="s"><default>'primary'</default></key>
+    <key name="home-super-action" type="s"><default>'home'</default></key>
+    <key name="home-show-search" type="b"><default>true</default></key>
+    <key name="home-dim-wallpaper" type="b"><default>false</default></key>
+    <key name="home-keep-panel-button" type="b"><default>false</default></key>
+    <key name="home-sort" type="s"><default>'name'</default></key>
+  </schema>
+  <schema id="io.elementary.settings" path="/io/elementary/settings/">
+    <key name="sidebar-position" type="i"><default>200</default></key>
+  </schema>
+</schemalist>

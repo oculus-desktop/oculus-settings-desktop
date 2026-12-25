@@ -26,22 +26,24 @@ config_file = configure_file(
     configuration: configuration
 )
 
+plug_deps = [
+    glib_dep,
+    gio_dep,
+    gobject_dep,
+    granite_dep,
+    gtk_dep,
+    hdy_dep,
+    dependency('gexiv2'),
+    posix_dep,
+    switchboard_dep
+]
+
 shared_module(
     meson.project_name(),
     plug_files,
     config_file,
     plug_resources,
-    dependencies: [
-        glib_dep,
-        gio_dep,
-        gobject_dep,
-        granite_dep,
-        gtk_dep,
-        hdy_dep,
-        dependency('gexiv2'),
-        posix_dep,
-        switchboard_dep
-    ],
+    dependencies: plug_deps,
     install: true,
     install_dir : join_paths(switchboard_plugsdir, 'personal')
 )
