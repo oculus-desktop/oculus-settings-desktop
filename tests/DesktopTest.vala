@@ -113,16 +113,6 @@ void start_fake_thumbnailer () {
 PantheonShell.Plug plug;
 Gtk.Widget panel;
 
-/* The dock page answers an unticked radio with an empty maybe built without a type, which GLib
- * logs as critical. The settings are still written correctly, which is what the tests check. */
-void tolerate_mapping_criticals () {
-    Log.set_always_fatal (LogLevelFlags.LEVEL_ERROR);
-}
-
-void be_strict () {
-    Log.set_always_fatal (LogLevelFlags.LEVEL_ERROR | LogLevelFlags.LEVEL_CRITICAL);
-}
-
 Gtk.Widget page (string name) {
     var stack = (Gtk.Stack) find_all (panel, typeof (Gtk.Stack))[0];
     plug.search_callback (name);
@@ -186,7 +176,6 @@ void test_appearance () {
 void test_dock () {
     var view = page ("dock");
     var dock = new Settings ("io.elementary.dock");
-    tolerate_mapping_criticals ();
     check_labelled (view, "Large").active = true;
     assert_cmpint (dock.get_int ("icon-size"), CompareOperator.EQ, 64);
     check_labelled (view, "Small").active = true;
@@ -209,8 +198,6 @@ void test_dock () {
         check_labelled (view, modes[i, 0]).active = true;
         assert_cmpstr (dock.get_string ("autohide-mode"), CompareOperator.EQ, modes[i, 1]);
     }
-
-    be_strict ();
 
     check_labelled (view, "Accessibility").active = true;
     assert_true (new Settings ("io.elementary.desktop.quick-settings").get_boolean ("show-a11y"));
@@ -400,6 +387,17 @@ void test_choose_and_remove () {
     wait_until (() => !first.query_exists ());
 }
 
+void test_import () {
+    var view = (PantheonShell.Wallpaper) page ("wallpaper");
+    var grid = (Gtk.GridView) find_all (view, typeof (Gtk.GridView))[0];
+    var files = new ListStore (typeof (File));
+    files.append (picture (Environment.get_home_dir (), "imported.png"));
+    // Anything already among the wallpapers is left as it is
+    files.append (picture (PantheonShell.WallpaperOperation.get_local_bg_directory (), "kept.png"));
+    view.import_wallpapers (files);
+    wait_until (() => position_of (grid, "imported.png") >= 0);
+}
+
 int main (string[] args) {
     if (Environment.find_program_in_path ("dbus-daemon") == null) {
         return 77;
@@ -428,7 +426,7 @@ int main (string[] args) {
 
     Environment.set_variable ("DBUS_SYSTEM_BUS_ADDRESS", bus.get_bus_address (), true);
     Test.init (ref args);
-    be_strict ();
+    Log.set_always_fatal (LogLevelFlags.LEVEL_ERROR | LogLevelFlags.LEVEL_CRITICAL);
     if (!Gtk.init_check ()) {
         bus.stop ();
         return 77;
@@ -464,6 +462,7 @@ int main (string[] args) {
     } else {
         Test.add_func ("/wallpaper/files", test_wallpaper_files);
         Test.add_func ("/wallpaper/choose-and-remove", test_choose_and_remove);
+        Test.add_func ("/wallpaper/import", test_import);
     }
 
     var result = Test.run ();

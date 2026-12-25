@@ -147,17 +147,21 @@ public class PantheonShell.Wallpaper : Switchboard.SettingsPage {
         file_dialog.open_multiple.begin ((Gtk.Window) get_root (), null, (obj, res) => {
             var list_model = file_dialog.open_multiple.end (res);
             if (list_model != null) {
-                for (var i = 0; i <= list_model.get_n_items (); i++) {
-                    var file = (File) list_model.get_item (i);
-
-                    if (WallpaperOperation.get_is_file_in_bg_dir (file)) {
-                        continue;
-                    }
-
-                    add_wallpaper_from_file (file);
-                }
+                import_wallpapers (list_model);
             }
         });
+    }
+
+    public void import_wallpapers (ListModel files) {
+        for (var i = 0; i < files.get_n_items (); i++) {
+            var file = (File) files.get_item (i);
+
+            if (WallpaperOperation.get_is_file_in_bg_dir (file)) {
+                continue;
+            }
+
+            add_wallpaper_from_file (file);
+        }
     }
 
     private void load_settings () {

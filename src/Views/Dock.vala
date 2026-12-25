@@ -196,7 +196,7 @@ public class PantheonShell.Dock : Switchboard.SettingsPage {
                             return new Variant.int32 (32);
                         }
 
-                        return new Variant.maybe (null, null);
+                        return null;
                     },
                     null, null
                 );
@@ -212,7 +212,7 @@ public class PantheonShell.Dock : Switchboard.SettingsPage {
                             return new Variant.int32 (48);
                         }
 
-                        return new Variant.maybe (null, null);
+                        return null;
                     },
                     null, null
                 );
@@ -228,7 +228,7 @@ public class PantheonShell.Dock : Switchboard.SettingsPage {
                             return new Variant.int32 (64);
                         }
 
-                        return new Variant.maybe (null, null);
+                        return null;
                     },
                     null, null
                 );
@@ -245,7 +245,7 @@ public class PantheonShell.Dock : Switchboard.SettingsPage {
                         return true;
                     },
                     (value, expected_type, user_data) => {
-                        return new Variant.maybe (null, null);
+                        return null;
                     },
                     null, null
                 );
@@ -265,7 +265,7 @@ public class PantheonShell.Dock : Switchboard.SettingsPage {
                             return new Variant.string ("never");
                         }
 
-                        return new Variant.maybe (null, null);
+                        return null;
                     },
                     null, null
                 );
@@ -281,7 +281,7 @@ public class PantheonShell.Dock : Switchboard.SettingsPage {
                             return new Variant.string ("maximized-focus-window");
                         }
 
-                        return new Variant.maybe (null, null);
+                        return null;
                     },
                     null, null
                 );
@@ -297,7 +297,7 @@ public class PantheonShell.Dock : Switchboard.SettingsPage {
                             return new Variant.string ("overlapping-focus-window");
                         }
 
-                        return new Variant.maybe (null, null);
+                        return null;
                     },
                     null, null
                 );
@@ -313,7 +313,7 @@ public class PantheonShell.Dock : Switchboard.SettingsPage {
                             return new Variant.string ("overlapping-window");
                         }
 
-                        return new Variant.maybe (null, null);
+                        return null;
                     },
                     null, null
                 );
@@ -329,7 +329,7 @@ public class PantheonShell.Dock : Switchboard.SettingsPage {
                             return new Variant.string ("always");
                         }
 
-                        return new Variant.maybe (null, null);
+                        return null;
                     },
                     null, null
                 );
