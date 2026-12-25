@@ -42,6 +42,7 @@ public class PantheonShell.Wallpaper : Switchboard.SettingsPage {
     public Wallpaper () {
         Object (
             title: _("Wallpaper"),
+            description: _("Choose the picture or color behind your windows."),
             icon: new ThemedIcon ("preferences-desktop-wallpaper"),
             show_end_title_buttons: true
         );

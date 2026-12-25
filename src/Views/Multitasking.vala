@@ -25,6 +25,7 @@ public class PantheonShell.Multitasking : Switchboard.SettingsPage {
     public Multitasking () {
         Object (
             title: _("Multitasking"),
+            description: _("Set up hot corners, workspaces and window tiling."),
             icon: new ThemedIcon ("preferences-desktop-workspaces"),
             show_end_title_buttons: true
         );

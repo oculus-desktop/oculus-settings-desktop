@@ -24,6 +24,7 @@ public class PantheonShell.Text : Switchboard.SettingsPage {
     public Text () {
         Object (
             title: _("Text"),
+            description: _("Choose the fonts and text size used across the desktop."),
             icon: new ThemedIcon ("preferences-desktop-font"),
             show_end_title_buttons: true
         );

@@ -11,6 +11,7 @@ public class PantheonShell.Dock : Switchboard.SettingsPage {
     public Dock () {
         Object (
             title: _("Dock & Panel"),
+            description: _("Choose how the Dock and the top panel look and behave."),
             icon: new ThemedIcon ("preferences-desktop"),
             show_end_title_buttons: true
         );

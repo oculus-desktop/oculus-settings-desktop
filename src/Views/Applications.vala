@@ -16,6 +16,7 @@ public class PantheonShell.Applications : Switchboard.SettingsPage {
     public Applications () {
         Object (
             title: _("Applications"),
+            description: _("Choose how your apps are shown when you go to open one."),
             // An older icon theme has only the plain one
             icon: new ThemedIcon.from_names ({ "preferences-desktop-app-grid", "preferences-desktop" }),
             show_end_title_buttons: true
