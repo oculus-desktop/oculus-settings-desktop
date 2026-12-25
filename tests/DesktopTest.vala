@@ -1,11 +1,14 @@
 /* usage: desktop-test pages|wallpaper */
 
+[CCode (cname = "g_assert_cmpint", cheader_filename = "glib.h")]
+extern void assert_cmpint64 (int64 n1, CompareOperator cmp, int64 n2);
+
 delegate bool Condition ();
 
 void wait_until (Condition condition) {
     var deadline = get_monotonic_time () + 5 * TimeSpan.SECOND;
     while (!condition ()) {
-        assert (get_monotonic_time () < deadline);
+        assert_cmpint64 (get_monotonic_time (), CompareOperator.LT, deadline);
         if (!MainContext.default ().iteration (false)) {
             Thread.usleep (2000);
         }
@@ -56,7 +59,7 @@ public class FakeThumbnailer : Object {
 
     public uint32 queue (string[] uris, string[] mime_types, string flavor, string scheduler,
                          uint32 handle_to_unqueue) throws DBusError, IOError {
-        assert (mime_types[0] == "image/png");
+        assert_cmpstr (mime_types[0], CompareOperator.EQ, "image/png");
         AtomicInt.inc (ref queued);
         return ++last;
     }
