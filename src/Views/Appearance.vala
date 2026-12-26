@@ -180,6 +180,23 @@ public class PantheonShell.Appearance : Switchboard.SettingsPage {
 
         schedule_manual_radio.bind_property ("active", schedule_manual_box, "sensitive", BindingFlags.SYNC_CREATE);
 
+        var interface_settings_daemon = new GLib.Settings ("io.elementary.settings-daemon.interface");
+        // Absent with an older settings daemon, which then has nothing to choose
+        var has_themes = interface_settings_daemon.settings_schema.has_key ("theme");
+        if (has_themes) {
+            // The previews below are drawn in the theme picked here, so there is one set of them
+            var theme_box = new Gtk.Box (HORIZONTAL, 0) {
+                halign = CENTER,
+                margin_bottom = 12
+            };
+            theme_box.add_css_class ("linked");
+            theme_box.append (create_theme_button ("watson", "Watson"));
+            theme_box.append (create_theme_button ("stained-glass", _("Stained Glass")));
+            theme_box.update_property_value ({LABEL}, {_("Theme")});
+
+            grid.attach (theme_box, 0, 1, 2);
+        }
+
         var blueberry_button = new PrefersAccentColorButton (AccentColor.BLUE);
         blueberry_button.tooltip_text = _("Blueberry");
 
@@ -274,7 +291,7 @@ public class PantheonShell.Appearance : Switchboard.SettingsPage {
         var background_settings = new GLib.Settings ("io.elementary.desktop.background");
         background_settings.bind ("dim-wallpaper-in-dark-style", dim_switch, "active", DEFAULT);
 
-        var accent_color_action = new GLib.Settings ("io.elementary.settings-daemon.interface").create_action ("accent-color");
+        var accent_color_action = interface_settings_daemon.create_action ("accent-color");
         var color_scheme_action = settings.create_action ("color-scheme");
         var prefer_dark_action = settings.create_action ("prefer-dark-schedule");
 
@@ -282,8 +299,20 @@ public class PantheonShell.Appearance : Switchboard.SettingsPage {
         action_group.add_action (accent_color_action);
         action_group.add_action (color_scheme_action);
         action_group.add_action (prefer_dark_action);
+        if (has_themes) {
+            action_group.add_action (interface_settings_daemon.create_action ("theme"));
+        }
 
         insert_action_group ("desktop-appearance", action_group);
+    }
+
+    // Oculus Desktop: the desktop theme. Downstream only.
+    private Gtk.ToggleButton create_theme_button (string theme, string name) {
+        return new Gtk.ToggleButton.with_label (name) {
+            action_name = "desktop-appearance.theme",
+            action_target = new Variant.string (theme),
+            width_request = 140
+        };
     }
 
     // Oculus Desktop: window control presets. Downstream only; keep out of upstream patches.
@@ -401,6 +430,7 @@ public class PantheonShell.Appearance : Switchboard.SettingsPage {
         private static Settings pantheon_settings;
         private static Settings gnome_settings;
         private Gtk.Picture picture;
+        private Settings interface_settings;
 
         class construct {
             set_css_name ("desktop-preview");
@@ -424,19 +454,31 @@ public class PantheonShell.Appearance : Switchboard.SettingsPage {
             };
             dock.add_css_class ("dock");
 
-            var window_back = new Gtk.Box (HORIZONTAL, 0) {
-                halign = CENTER,
-                valign = CENTER
-            };
-            window_back.add_css_class ("window");
-            window_back.add_css_class ("back");
+            // A window with a sidebar and a header bar, the parts a theme changes
+            var sidebar = new Gtk.Box (HORIZONTAL, 0);
+            sidebar.add_css_class ("sidebar");
 
-            var window_front = new Gtk.Box (HORIZONTAL, 0) {
+            var header = new Gtk.Box (HORIZONTAL, 0);
+            header.add_css_class ("header");
+
+            var content = new Gtk.Box (HORIZONTAL, 0) {
+                vexpand = true
+            };
+            content.add_css_class ("content");
+
+            var column = new Gtk.Box (VERTICAL, 0) {
+                hexpand = true
+            };
+            column.append (header);
+            column.append (content);
+
+            var window = new Gtk.Box (HORIZONTAL, 0) {
                 halign = CENTER,
                 valign = CENTER
             };
-            window_front.add_css_class ("window");
-            window_front.add_css_class ("front");
+            window.append (sidebar);
+            window.append (column);
+            window.add_css_class ("window");
 
             var shell = new Gtk.Box (HORIZONTAL, 0);
             shell.add_css_class ("shell");
@@ -447,8 +489,7 @@ public class PantheonShell.Appearance : Switchboard.SettingsPage {
             };
             overlay.add_overlay (shell);
             overlay.add_overlay (dock);
-            overlay.add_overlay (window_back);
-            overlay.add_overlay (window_front);
+            overlay.add_overlay (window);
             overlay.add_css_class (Granite.CssClass.CARD);
 
             var monitor = Gdk.Display.get_default ().get_monitor_at_surface (
@@ -464,12 +505,26 @@ public class PantheonShell.Appearance : Switchboard.SettingsPage {
 
             add_css_class (style_class);
 
+            interface_settings = new Settings ("io.elementary.settings-daemon.interface");
+            if (interface_settings.settings_schema.has_key ("theme")) {
+                interface_settings.changed["theme"].connect (update_theme);
+                update_theme ();
+            }
+
             update_picture ();
             gnome_settings.changed.connect (update_picture);
 
             if (has_css_class ("dark")) {
                 update_dim ();
                 pantheon_settings.changed.connect (update_dim);
+            }
+        }
+
+        private void update_theme () {
+            if (interface_settings.get_string ("theme") == "stained-glass") {
+                add_css_class ("glass");
+            } else {
+                remove_css_class ("glass");
             }
         }
 

@@ -142,6 +142,25 @@ void test_appearance () {
     var scheme = new Settings ("io.elementary.settings-daemon.prefers-color-scheme");
     var interface_settings = new Settings ("io.elementary.settings-daemon.interface");
 
+    Gtk.ToggleButton? glass = null;
+    foreach (var widget in find_all (view, typeof (Gtk.ToggleButton))) {
+        var button = (Gtk.ToggleButton) widget;
+        if (button.action_target != null && button.action_target.get_string () == "stained-glass") {
+            glass = button;
+        }
+    }
+    glass.clicked ();
+    assert_cmpstr (interface_settings.get_string ("theme"), CompareOperator.EQ, "stained-glass");
+    var previews = 0;
+    foreach (var widget in find_all (view, typeof (Gtk.Widget))) {
+        if (widget.get_css_name () == "desktop-preview" && widget.has_css_class ("glass")) {
+            previews++;
+        }
+    }
+    assert_cmpint (previews, CompareOperator.EQ, 2);
+    interface_settings.reset ("theme");
+    assert_false (glass.active);
+
     check_labelled (view, "Sunset to Sunrise").activate ();
     assert_cmpstr (scheme.get_string ("prefer-dark-schedule"), CompareOperator.EQ, "sunset-to-sunrise");
     check_labelled (view, "Grape").activate ();

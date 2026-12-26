@@ -136,43 +136,62 @@ settingspage.wallpaper actionbar box.start {
         0 2px 4px color-mix(in srgb, black 30%, transparent);
 }
 
+/* The preview's window: a sidebar and a header bar, solid in Watson and see-through in Stained Glass */
 .appearance-view desktop-preview .window {
     border-radius: 0.25em;
-    min-height: 32px;
-    min-width: 40px;
-}
-
-.appearance-view desktop-preview .window.back {
-    margin-right: 24px;
-    margin-bottom: 12px;
-}
-
-.appearance-view desktop-preview .window.front {
-    margin-left: 24px;
-    margin-top: 12px;
-}
-
-.appearance-view desktop-preview .window.front {
-    background: #fafafa;
+    margin-bottom: 8px;
+    min-height: 52px;
+    min-width: 84px;
     box-shadow:
-        inset 0 1px 0 0 white,
-        inset 0 -1px 0 0 color-mix(in srgb, white 80%, transparent),
-        inset 1px 0 0 0 color-mix(in srgb, white 50%, transparent),
-        inset -1px 0 0 0 color-mix(in srgb, white 50%, transparent),
         0 0 0 1px color-mix(in srgb, black 10%, transparent),
         0 1px 2px color-mix(in srgb, black 10%, transparent),
         0 2px 4px color-mix(in srgb, black 30%, transparent);
 }
 
-.appearance-view desktop-preview .window.back,
-.appearance-view desktop-preview.dark .window.front {
-    background: #444;
-    box-shadow:
-        inset 0 1px 0 0 color-mix(in srgb, white 15%, transparent),
-        inset 0 -1px 0 0 color-mix(in srgb, white 10%, transparent),
-        inset 1px 0 0 0 color-mix(in srgb, white 3.5%, transparent),
-        inset -1px 0 0 0 color-mix(in srgb, white 3.5%, transparent),
-        0 0 0 1px color-mix(in srgb, black 70%, transparent),
-        0 1px 2px color-mix(in srgb, black 10%, transparent),
-        0 2px 4px color-mix(in srgb, black 30%, transparent);
+.appearance-view desktop-preview .window .sidebar {
+    background: #e4e4e4;
+    border-radius: 0.25em 0 0 0.25em;
+    min-width: 30px;
+}
+
+.appearance-view desktop-preview .window .header {
+    background: #ededed;
+    border-radius: 0 0.25em 0 0;
+    min-height: 12px;
+}
+
+.appearance-view desktop-preview .window .content {
+    background: #fafafa;
+    border-radius: 0 0 0.25em 0;
+}
+
+.appearance-view desktop-preview.dark .window .sidebar {
+    background: #3b3b3b;
+}
+
+.appearance-view desktop-preview.dark .window .header {
+    background: #404040;
+}
+
+.appearance-view desktop-preview.dark .window .content {
+    background: #333;
+}
+
+.appearance-view desktop-preview.glass .window .sidebar,
+.appearance-view desktop-preview.glass .window .header {
+    background: color-mix(in srgb, color-mix(in srgb, #fafafa, @accent_color 25%) 55%, transparent);
+    backdrop-filter: blur(6px);
+}
+
+.appearance-view desktop-preview.glass.dark .window .sidebar,
+.appearance-view desktop-preview.glass.dark .window .header {
+    background: color-mix(in srgb, color-mix(in srgb, #333, @accent_color 25%) 55%, transparent);
+}
+
+.appearance-view desktop-preview.glass .dock {
+    background: color-mix(in srgb, color-mix(in srgb, #fafafa, @accent_color 30%) 55%, transparent);
+}
+
+.appearance-view desktop-preview.glass.dark .dock {
+    background: color-mix(in srgb, color-mix(in srgb, #333, @accent_color 30%) 55%, transparent);
 }

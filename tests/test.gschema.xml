@@ -27,6 +27,7 @@
   </schema>
   <schema id="io.elementary.settings-daemon.interface" path="/io/elementary/settings-daemon/interface/">
     <key name="accent-color" type="s"><default>'automatic'</default></key>
+    <key name="theme" type="s"><default>'watson'</default></key>
   </schema>
   <schema id="io.elementary.settings-daemon.a11y" path="/io/elementary/settings-daemon/a11y/">
     <key name="reduced-motion" type="s"><default>'no-preference'</default></key>
