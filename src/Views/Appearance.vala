@@ -192,6 +192,9 @@ public class PantheonShell.Appearance : Switchboard.SettingsPage {
             theme_box.add_css_class ("linked");
             theme_box.append (create_theme_button ("watson", "Watson"));
             theme_box.append (create_theme_button ("stained-glass", _("Stained Glass")));
+            if (offers_theme (interface_settings_daemon, "tokyo")) {
+                theme_box.append (create_theme_button ("tokyo", _("Tokyo")));
+            }
             theme_box.update_property_value ({LABEL}, {_("Theme")});
 
             grid.attach (theme_box, 0, 1, 2);
@@ -304,6 +307,15 @@ public class PantheonShell.Appearance : Switchboard.SettingsPage {
         }
 
         insert_action_group ("desktop-appearance", action_group);
+    }
+
+    // Whether the settings daemon offers a theme: an older one knows fewer
+    private static bool offers_theme (GLib.Settings settings, string theme) {
+        var range = settings.settings_schema.get_key ("theme").get_range ();
+        string kind;
+        Variant values;
+        range.get ("(sv)", out kind, out values);
+        return kind == "enum" && theme in values.get_strv ();
     }
 
     // Oculus Desktop: the desktop theme. Downstream only.
@@ -521,10 +533,17 @@ public class PantheonShell.Appearance : Switchboard.SettingsPage {
         }
 
         private void update_theme () {
-            if (interface_settings.get_string ("theme") == "stained-glass") {
+            var theme = interface_settings.get_string ("theme");
+            if (theme == "stained-glass") {
                 add_css_class ("glass");
             } else {
                 remove_css_class ("glass");
+            }
+
+            if (theme == "tokyo") {
+                add_css_class ("tokyo");
+            } else {
+                remove_css_class ("tokyo");
             }
         }
 

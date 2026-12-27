@@ -195,3 +195,36 @@ settingspage.wallpaper actionbar box.start {
 .appearance-view desktop-preview.glass.dark .dock {
     background: color-mix(in srgb, color-mix(in srgb, #333, @accent_color 30%) 55%, transparent);
 }
+
+/* Tokyo: solid, square, in Tokyo Night's colors by night and their day version by day */
+.appearance-view desktop-preview.tokyo .window,
+.appearance-view desktop-preview.tokyo .window .sidebar,
+.appearance-view desktop-preview.tokyo .window .header,
+.appearance-view desktop-preview.tokyo .window .content,
+.appearance-view desktop-preview.tokyo .dock {
+    border-radius: 0;
+}
+
+.appearance-view desktop-preview.tokyo .window .sidebar,
+.appearance-view desktop-preview.tokyo .window .header,
+.appearance-view desktop-preview.tokyo .dock {
+    background: #d0d5e3;
+}
+
+.appearance-view desktop-preview.tokyo .window .content {
+    background: #e1e2e7;
+}
+
+.appearance-view desktop-preview.tokyo.dark .window .sidebar,
+.appearance-view desktop-preview.tokyo.dark .window .header,
+.appearance-view desktop-preview.tokyo.dark .dock {
+    background: #16161e;
+}
+
+.appearance-view desktop-preview.tokyo.dark .window .content {
+    background: #1a1b26;
+}
+
+.appearance-view desktop-preview.tokyo .window {
+    box-shadow: 0 0 0 2px @accent_color;
+}

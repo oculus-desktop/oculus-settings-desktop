@@ -161,6 +161,22 @@ void test_appearance () {
     interface_settings.reset ("theme");
     assert_false (glass.active);
 
+    foreach (var widget in find_all (view, typeof (Gtk.ToggleButton))) {
+        var button = (Gtk.ToggleButton) widget;
+        if (button.action_target != null && button.action_target.get_string () == "tokyo") {
+            button.clicked ();
+        }
+    }
+    assert_cmpstr (interface_settings.get_string ("theme"), CompareOperator.EQ, "tokyo");
+    var square = 0;
+    foreach (var widget in find_all (view, typeof (Gtk.Widget))) {
+        if (widget.get_css_name () == "desktop-preview" && widget.has_css_class ("tokyo")) {
+            square++;
+        }
+    }
+    assert_cmpint (square, CompareOperator.EQ, 2);
+    interface_settings.reset ("theme");
+
     check_labelled (view, "Sunset to Sunrise").activate ();
     assert_cmpstr (scheme.get_string ("prefer-dark-schedule"), CompareOperator.EQ, "sunset-to-sunrise");
     check_labelled (view, "Grape").activate ();

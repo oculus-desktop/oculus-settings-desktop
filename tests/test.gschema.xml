@@ -1,5 +1,10 @@
 <!-- Just the keys the panel uses, so that the test does not depend on what is installed -->
 <schemalist>
+  <enum id="DesktopTheme">
+    <value nick='watson' value='0'/>
+    <value nick='stained-glass' value='1'/>
+    <value nick='tokyo' value='2'/>
+  </enum>
   <schema id="org.gnome.desktop.background" path="/org/gnome/desktop/background/">
     <key name="primary-color" type="s"><default>'#000000'</default></key>
     <key name="picture-options" type="s"><default>'zoom'</default></key>
@@ -27,7 +32,7 @@
   </schema>
   <schema id="io.elementary.settings-daemon.interface" path="/io/elementary/settings-daemon/interface/">
     <key name="accent-color" type="s"><default>'automatic'</default></key>
-    <key name="theme" type="s"><default>'watson'</default></key>
+    <key name="theme" enum="DesktopTheme"><default>'watson'</default></key>
   </schema>
   <schema id="io.elementary.settings-daemon.a11y" path="/io/elementary/settings-daemon/a11y/">
     <key name="reduced-motion" type="s"><default>'no-preference'</default></key>
