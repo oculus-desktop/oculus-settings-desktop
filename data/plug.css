@@ -228,3 +228,17 @@ settingspage.wallpaper actionbar box.start {
 .appearance-view desktop-preview.tokyo .window {
     box-shadow: 0 0 0 2px @accent_color;
 }
+
+/* Flat: the picture is square too, and nothing in it casts a shadow */
+.appearance-view desktop-preview.tokyo,
+.appearance-view desktop-preview.tokyo .card,
+.appearance-view desktop-preview.tokyo .shell {
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.appearance-view desktop-preview.tokyo .dock,
+.appearance-view desktop-preview.tokyo.prefer-dark .dock {
+    border-radius: 0;
+    box-shadow: none;
+}
