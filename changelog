@@ -1,0 +1,53 @@
+* Sun Dec 27 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 27.0-11
+- fix: Tokyo is flat, with no bevels or shadows on its controls
+- feat: Tokyo in the theme picker
+
+* Sun Dec 27 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 27.0-10
+- feat: choose Watson or Stained Glass under Appearance
+
+* Sat Dec 26 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 27.0-9
+- desktop: add a Panel Plugins page
+
+* Sat Dec 26 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 27.0-8
+- test: use the GTestUtils assertions instead of plain assert()
+
+* Fri Dec 25 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 27.0-7
+- dock: leave keys alone when a radio is unticked; wallpaper: import only the chosen files
+
+* Fri Dec 25 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 27.0-6
+- ci: release from a green main
+- test: cover every desktop settings page and wallpaper handling; run tests in CI
+
+* Fri Dec 25 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 27.0-5
+- Describe every settings page
+
+* Sun Dec 13 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 27.0-4
+- Add the Applications page with the Home Screen settings; translation updates
+
+* Sat Dec 12 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 27.0-3
+- Auto-tiling options in Multitasking (default, gap, focus highlight); Show Dock On picker for the dock display
+
+* Wed Dec 09 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 27.0-2
+- Merge upstream elementary changes of 2026-12-09: release notes and translations
+
+* Sat Dec 05 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 27.0-1
+- Oculus Desktop 27.0: version and tag 27.0-1 (upstream base 8.3.0); app IDs are com.oculusdesktop.*
+
+* Sat Dec 05 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 8.3.0-6
+- Window Controls selector in Appearance (oculus/titlebar-layout)
+
+* Fri Dec 04 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 8.3.0-5
+- Ship the upstream license text with the package
+
+* Fri Dec 04 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 8.3.0-4
+- AppStream metadata: serve screenshots from the Oculus repository and drop upstream issue links from release notes
+
+* Fri Dec 04 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 8.3.0-3
+- AppStream metadata: developer is the Oculus Desktop Project, crediting upstream work by elementary, Inc.
+
+* Fri Dec 04 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 8.3.0-2
+- AppStream metadata: drop elementary.io donation/translate/contact links; point homepage, help and bug tracker at Oculus Desktop
+
+* Thu Dec 03 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 8.3.0-1
+- Initial package from tag 8.3.0
+
