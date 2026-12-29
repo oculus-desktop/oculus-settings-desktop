@@ -7,7 +7,7 @@
 
 You'll need the following dependencies:
 
-* libswitchboard-3-dev
+* liborbylissettings-dev
 * libgee-0.8-dev
 * libgexiv2-dev
 * libgtk-4-dev (>=4.22)

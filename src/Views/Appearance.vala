@@ -411,7 +411,7 @@ public class PantheonShell.Appearance : Switchboard.SettingsPage {
             css_color = css_color.replace ("automatic", "auto");
 
             accessible_role = Gtk.AccessibleRole.RADIO;
-            add_css_class (Granite.STYLE_CLASS_COLOR_BUTTON);
+            add_css_class ("color-button");
             add_css_class (css_color);
 
             update_property_value (
